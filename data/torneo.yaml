@@ -1,0 +1,159 @@
+# ════════════════════════════════════════════════════════════════
+#  TORNEO BUDOKAI TENKAICHI 3 · configuración
+#
+#  Edita este archivo y recarga la página: no hace falta compilar
+#  ni desplegar. Los datos de abajo son de ejemplo: reemplázalos.
+#  Las fechas llevan zona horaria: 2026-12-05T19:00:00-03:00
+# ════════════════════════════════════════════════════════════════
+
+torneo:
+  kicker: "Torneo de Dragon Ball Z"
+  titulo: "Budokai Tenkaichi 3"
+  subtitulo: "Entre amigos. Varios meses de combate. Un solo campeón."
+  fechaInicio: 2026-12-05T19:00:00-03:00   # la cuenta regresiva apunta aquí hasta que empiece
+  zonaHoraria: America/Argentina/Buenos_Aires
+  lugar: "Presencial. Av. Bolivar 1668"
+  cupos: 16
+  inscripcionUrl: https://wa.me/5492224501572   # activa el botón «Inscribirme»
+  # imagenHero: https://...                       # reemplaza la imagen de portada
+  # estado: llaves   # fuerza la fase: inscripciones | grupos | llaves | finalizado
+
+# Al mejor de N juegos en cada etapa (se muestra en la sección Formato).
+formato:
+  mejorDeGrupos: 3
+  mejorDeLlaves: 3
+  mejorDeFinal: 5
+
+# Inscritos. La imagen del personaje sale sola a partir de su nombre
+# (Goku, Vegeta, Gohan, Piccolo, Trunks, Freezer, Cell, Majin Buu, Krilin,
+# Gotenks, Broly, Bardock, Androide 18, Ten Shin Han, Yamcha, Nappa).
+# Campos opcionales por jugador:
+#   imagen: https://...           foto o avatar del jugador
+#   imagenPersonaje: https://...  arte propio del personaje (reemplaza al del catálogo)
+participantes:
+  - id: zenkai
+    nombre: "Zenkai"
+    personaje: "Goku"
+    bio: "Se sube al ring con el Kaioken desde el primer round."
+  - id: kaioken
+    nombre: "Kaioken"
+    personaje: "Vegeta"
+    bio: "Orgullo saiyajin. Nunca pierde dos veces con lo mismo."
+  - id: nimbus
+    nombre: "Nimbus"
+    personaje: "Gohan"
+    bio: "Juega tranquilo hasta que se enoja. Ahí cuidado."
+  - id: saibaman
+    nombre: "Saibaman"
+    personaje: "Piccolo"
+  - id: senzu
+    nombre: "Senzu"
+    personaje: "Trunks"
+    bio: "Espada, combos largos y cero paciencia."
+  - id: namek
+    nombre: "Namek"
+    personaje: "Freezer"
+  - id: capsula
+    nombre: "Cápsula"
+    personaje: "Cell"
+    bio: "Absorbe rivales y también partidas."
+  - id: shenlong
+    nombre: "Shenlong"
+    personaje: "Majin Buu"
+  - id: dende
+    nombre: "Dende"
+    personaje: "Krilin"
+  - id: roshi
+    nombre: "Roshi"
+    personaje: "Gotenks"
+    bio: "Fusión de bromas y ráfagas. Impredecible."
+  - id: yajirobe
+    nombre: "Yajirobe"
+    personaje: "Broly"
+  - id: radar
+    nombre: "Radar"
+    personaje: "Bardock"
+  - id: ginyu
+    nombre: "Ginyu"
+    personaje: "Androide 18"
+    bio: "Pose primero, ataque después."
+  - id: kame
+    nombre: "Kame"
+    personaje: "Ten Shin Han"
+  - id: sayan
+    nombre: "Sayan"
+    personaje: "Yamcha"
+  - id: genki
+    nombre: "Genki"
+    personaje: "Nappa"
+
+# Grupos de la fase «todos contra todos». Los combates de cada grupo
+# se generan solos a partir de esta lista.
+grupos:
+  - nombre: A
+    participantes: [zenkai, kaioken, nimbus, saibaman]
+  - nombre: B
+    participantes: [senzu, namek, capsula, shenlong]
+  - nombre: C
+    participantes: [dende, roshi, yajirobe, radar]
+  - nombre: D
+    participantes: [ginyu, kame, sayan, genki]
+
+# Resultados de grupos: puntaje = [juegos de a, juegos de b].
+# Sin puntaje, el combate queda como programado (usa solo fecha).
+resultadosGrupos:
+  # Grupo A
+  - {a: zenkai, b: kaioken, puntaje: [2, 1], fecha: 2026-12-05T19:00:00-03:00}
+  - {a: zenkai, b: nimbus, puntaje: [2, 1], fecha: 2026-12-05T20:30:00-03:00}
+  - {a: zenkai, b: saibaman, puntaje: [2, 1], fecha: 2026-12-05T21:00:00-03:00}
+  - {a: kaioken, b: nimbus, puntaje: [2, 0], fecha: 2026-12-05T22:30:00-03:00}
+  - {a: kaioken, b: saibaman, puntaje: [2, 1], fecha: 2026-12-05T23:00:00-03:00}
+  - {a: nimbus, b: saibaman, puntaje: [1, 2], fecha: 2026-12-05T19:30:00-03:00}
+  # Grupo B
+  - {a: senzu, b: namek, puntaje: [2, 1], fecha: 2026-12-05T20:00:00-03:00}
+  - {a: senzu, b: capsula, puntaje: [2, 1], fecha: 2026-12-05T21:30:00-03:00}
+  - {a: senzu, b: shenlong, puntaje: [2, 0], fecha: 2026-12-06T19:00:00-03:00}
+  - {a: namek, b: capsula, puntaje: [2, 1], fecha: 2026-12-06T20:30:00-03:00}
+  - {a: namek, b: shenlong, puntaje: [2, 0], fecha: 2026-12-06T21:00:00-03:00}
+  - {a: capsula, b: shenlong, puntaje: [2, 1], fecha: 2026-12-06T22:30:00-03:00}
+  # Grupo C
+  - {a: dende, b: roshi, puntaje: [0, 2], fecha: 2026-12-06T23:00:00-03:00}
+  - {a: dende, b: yajirobe, puntaje: [2, 1], fecha: 2026-12-06T19:30:00-03:00}
+  - {a: dende, b: radar, puntaje: [2, 0], fecha: 2026-12-06T20:00:00-03:00}
+  - {a: roshi, b: yajirobe, puntaje: [2, 0], fecha: 2026-12-06T21:30:00-03:00}
+  - {a: roshi, b: radar, puntaje: [2, 1], fecha: 2026-12-07T19:00:00-03:00}
+  - {a: yajirobe, b: radar, puntaje: [0, 2], fecha: 2026-12-07T20:30:00-03:00}
+  # Grupo D
+  - {a: ginyu, b: kame, puntaje: [2, 1], fecha: 2026-12-07T21:00:00-03:00}
+  - {a: ginyu, b: sayan, puntaje: [2, 1], fecha: 2026-12-07T22:30:00-03:00}
+  - {a: ginyu, b: genki, puntaje: [2, 0], fecha: 2026-12-07T23:00:00-03:00}
+  - {a: kame, b: sayan, puntaje: [2, 1], fecha: 2026-12-07T19:30:00-03:00}
+  - {a: kame, b: genki, puntaje: [2, 0], fecha: 2026-12-07T20:00:00-03:00}
+  - {a: sayan, b: genki, puntaje: [1, 2], fecha: 2026-12-07T21:30:00-03:00}
+
+# Semillas manuales (opcional): ids ordenados de la semilla 1 a la 16.
+# Si lo dejas vacío, las semillas salen de las posiciones en los grupos.
+semillasManuales: []
+
+# Llaves: octavos-1..8, cuartos-1..4, semifinal-1..2 y final.
+# Los jugadores de cada cruce se arman solos; aquí solo van resultado y fecha.
+llaves:
+  octavos-1: {puntaje: [0, 2], fecha: 2026-12-08T19:00:00-03:00}
+  octavos-2: {puntaje: [2, 0], fecha: 2026-12-08T20:00:00-03:00}
+  octavos-3: {puntaje: [0, 2], fecha: 2026-12-08T21:00:00-03:00}
+  octavos-4: {puntaje: [2, 1], fecha: 2026-12-08T22:00:00-03:00}
+  octavos-5: {puntaje: [2, 0], fecha: 2026-12-09T01:00:00-03:00}
+  octavos-6: {puntaje: [2, 0], fecha: 2026-12-09T02:00:00-03:00}
+  octavos-7: {fecha: 2026-12-12T20:00:00-03:00}
+  octavos-8: {fecha: 2026-12-12T21:00:00-03:00}
+  cuartos-1: {puntaje: [1, 2], fecha: 2026-12-09T03:00:00-03:00}
+  cuartos-2: {fecha: 2026-12-13T20:00:00-03:00}
+  cuartos-3: {fecha: 2026-12-13T21:00:00-03:00}
+
+reglas:
+  - "Todos los combates se juegan en Dragon Ball Z: Budokai Tenkaichi 3 GODOT PORT."
+  - "Habrá personajes bloqueados globalmente."
+  - "Cada jugador elige su personaje antes de cada combate. Se puede bloquear 1 solo personaje."
+  - "Los combates se coordinan por el grupo del torneo y se juegan en la fecha indicada en Combates."
+  - "Desempate en grupos: puntos, diferencia de juegos y juegos a favor."
+
